@@ -7,9 +7,15 @@ using UnityEngine;
 using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace BrunoMikoski.Core.DevelopmentTools
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [ServiceImplementation]
     public sealed class MonoBehaviourService : IOnServiceUnregistered
     {

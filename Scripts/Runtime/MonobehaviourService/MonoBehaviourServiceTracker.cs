@@ -4,8 +4,15 @@ using System.Diagnostics;
 using BrunoMikoski.Core.DevelopmentTools.Routines;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class MonoBehaviourServiceTracker
     {
         public struct SubscriptionTrackingData

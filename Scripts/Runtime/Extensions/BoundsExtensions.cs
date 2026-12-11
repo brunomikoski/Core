@@ -1,8 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static partial class BoundsExtensions
     {
         private static Vector3[] pts = new Vector3[8];
@@ -48,12 +55,12 @@ namespace BrunoMikoski.Core.DevelopmentTools
             list.Add(new Vector3(bounds.max.x, bounds.min.y, bounds.max.z));
             list.Add(bounds.max);
         }
-        
+
         public static Bounds AddCollider(this Bounds bounds, Transform parentTransform, Collider collider, bool boundsInitialised)
         {
             Vector3 center = Vector3.zero;
             Vector3 halfSize = Vector3.zero;
-            
+
             if (collider is BoxCollider boxCollider)
             {
                 center = boxCollider.center;
@@ -67,7 +74,7 @@ namespace BrunoMikoski.Core.DevelopmentTools
             else if (collider is CapsuleCollider capsuleCollider)
             {
                 center = capsuleCollider.center;
-                
+
                 switch (capsuleCollider.direction)
                 {
                     default:
@@ -76,7 +83,7 @@ namespace BrunoMikoski.Core.DevelopmentTools
                     case 2: halfSize = new Vector3(capsuleCollider.radius, capsuleCollider.radius, capsuleCollider.height * 0.5f); break;
                 }
             }
-            
+
             // Transform collider points into world space and then into the local parent space
             for (int i = 0; i < 8; i++)
             {
@@ -94,7 +101,7 @@ namespace BrunoMikoski.Core.DevelopmentTools
                     bounds.Encapsulate(pts[i]);
                 }
             }
-            
+
             return bounds;
         }
     }

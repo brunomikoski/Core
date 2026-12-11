@@ -4,8 +4,15 @@ using System.Diagnostics;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools.Routines
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class CoroutineServiceTracker
     {
         public struct RoutineData
@@ -31,7 +38,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
         {
             RUNNING_ROUTINES.Clear();
         }
-        
+
         public static void TrackRoutine(Routine targetRoutine)
         {
 #if UNITY_EDITOR
@@ -54,11 +61,11 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
             }
 #endif
         }
-        
+
         static string GetFirstLine(string str)
         {
             Match match = Regex.Match(str, @"^(.*?\))");
-        
+
             if (match.Success)
             {
                 return match.Groups[1].Value;

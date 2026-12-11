@@ -2,12 +2,19 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
     /// <summary>
     /// Helper class for singleton reset on domain reload. Must be non-generic because
     /// [RuntimeInitializeOnLoadMethod] cannot be used on methods in generic classes.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     internal static class SingletonMonoBehaviourRegistry
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -27,6 +34,9 @@ namespace BrunoMikoski.Core.DevelopmentTools
         }
     }
 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public abstract class SingletonMonoBehaviour<T> : MonoBehaviour where T : Component
     {
         private static bool hasInstance;

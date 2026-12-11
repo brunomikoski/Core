@@ -2,6 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.Utils
 {
     /// <summary>
@@ -10,6 +14,9 @@ namespace BrunoMikoski.Core.Utils
     /// type. <c>default(T)</c> is treated as an empty slot (for reference types this is <c>null</c>;
     /// for structs like Fusion's <c>NetworkPrefabRef</c> this is the <c>Empty</c> value).
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [Serializable]
     public class LootTable<T>
     {
@@ -157,7 +164,7 @@ namespace BrunoMikoski.Core.Utils
                 result = PickPseudoRandom();
             else
                 result = PickWeighted();
-            
+
             RememberPick(result);
             return result;
         }
@@ -284,7 +291,7 @@ namespace BrunoMikoski.Core.Utils
             {
                 _missStreaks = new int[_entries.Count];
             }
-            
+
             if (_missStreaks.Length != _entries.Count)
             {
                 // Only re-allocate if the list needs expanded, otherwise just zero all the counts

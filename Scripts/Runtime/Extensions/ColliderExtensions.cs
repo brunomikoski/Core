@@ -2,8 +2,15 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static partial class ColliderExtensions
     {
         private static readonly ColliderDistanceFromPointComparer COLLIDER_DISTANCE_FROM_POINT_COMPARER = new();
@@ -13,13 +20,13 @@ namespace BrunoMikoski.Core.DevelopmentTools
             COLLIDER_DISTANCE_FROM_POINT_COMPARER.SetOrigin(worldPosition);
             Array.Sort(colliders, 0, colliders.Length, COLLIDER_DISTANCE_FROM_POINT_COMPARER);
         }
-        
+
         public static void SortByFurthestFrom(this Collider[] colliders, Vector3 worldPosition)
         {
             COLLIDER_DISTANCE_FROM_POINT_COMPARER.SetOrigin(worldPosition, false);
             Array.Sort(colliders, 0, colliders.Length, COLLIDER_DISTANCE_FROM_POINT_COMPARER);
         }
-        
+
         public static Vector3 GetRandomPositionInVolume(this Collider collider)
         {
             if (collider is BoxCollider box)
