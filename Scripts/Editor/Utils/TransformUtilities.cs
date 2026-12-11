@@ -4,8 +4,15 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.Utils
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class TransformUtilities
     {
         private const string CREATE_PARENT_MENU_NAME = "GameObject/Create Parent at Center";

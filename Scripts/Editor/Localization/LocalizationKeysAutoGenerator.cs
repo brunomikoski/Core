@@ -4,8 +4,15 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Localization.Tables;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.Utils.Localization
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     internal sealed class LocalizationKeysAutoGenerator : AssetPostprocessor
     {
         private static bool _regenerationQueued;

@@ -3,8 +3,15 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools.Git
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class GitUtilitiestSettingsRegister
     {
         private static SceneAsset bootstrapScene;
@@ -37,7 +44,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Git
                     {
                         string result =
                             EditorUtility.OpenFilePanel("Git executable", Path.GetDirectoryName(GitUtility.GitExecutable), "exe");
-                        
+
                         if (!string.IsNullOrEmpty(result))
                             GitUtility.GitExecutable = result;
                     }
@@ -53,18 +60,18 @@ namespace BrunoMikoski.Core.DevelopmentTools.Git
                     }
 
                     selectedObjectField = EditorGUILayout.ObjectField("File", selectedObjectField, typeof(TextAsset), false);
-                    
+
                     if (GUILayout.Button("Check file first commit", GUILayout.Width(200)))
                     {
                         displayResult = GitUtility.GetFirstCommit(AssetDatabase.GetAssetPath(selectedObjectField)).ToString();
                     }
-                    
+
                     if (GUILayout.Button("Check file last commit", GUILayout.Width(200)))
                     {
                         displayResult = GitUtility.GetLastCommit(AssetDatabase.GetAssetPath(selectedObjectField)).ToString();
                     }
                     EditorGUILayout.EndHorizontal();
-                    
+
                     EditorGUILayout.TextArea(displayResult, new[]{GUILayout.ExpandHeight(true), GUILayout.ExpandWidth(true)});
                 },
 

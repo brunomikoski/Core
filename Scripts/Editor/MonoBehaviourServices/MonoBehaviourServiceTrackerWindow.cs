@@ -20,6 +20,10 @@ using TreeViewStateBase = UnityEditor.IMGUI.Controls.TreeViewState;
 #pragma warning disable CS0618
 #endif
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
     public class MonoBehaviourServiceTrackerViewItem : TreeViewItemBase
@@ -235,6 +239,9 @@ namespace BrunoMikoski.Core.DevelopmentTools
         }
     }
 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class MonoBehaviourServiceTrackerWindow : EditorWindow
     {
         private static int INTERVAL;
@@ -256,7 +263,7 @@ namespace BrunoMikoski.Core.DevelopmentTools
         private object _splitterState;
 
         private ServiceReference<MonoBehaviourService> _monoBehaviourService = new();
-        
+
 
         private void OnEnable()
         {

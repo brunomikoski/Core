@@ -5,8 +5,15 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.Utils.Localization
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class LocalizationKeysGeneratorSettingsProvider
     {
         [SettingsProvider]
@@ -49,6 +56,9 @@ namespace BrunoMikoski.Core.Utils.Localization
         }
     }
 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [Serializable]
     public class LocalizationKeysGeneratorSettings
     {

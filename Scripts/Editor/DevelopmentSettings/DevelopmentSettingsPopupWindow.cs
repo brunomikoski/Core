@@ -4,8 +4,15 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class DevelopmentSettingsPopupWindow : EditorWindow
     {
         private Vector2 _scrollPosition;
@@ -15,10 +22,10 @@ namespace BrunoMikoski.Core.DevelopmentTools
         public new static void Show()
         {
             DevelopmentSettingsPopupWindow window = GetWindow<DevelopmentSettingsPopupWindow>(true, "Development Settings", true);
-            
+
             window.minSize = new Vector2(320, 260);
             window.maxSize = new Vector2(520, 800);
-            
+
             ((EditorWindow)window).Show();
             window.Focus();
         }
@@ -61,7 +68,7 @@ namespace BrunoMikoski.Core.DevelopmentTools
             EditorGUILayout.Space(4);
             EditorGUILayout.LabelField("Configure settings for local testing", EditorStyles.miniLabel);
             EditorGUILayout.Space(8);
-            
+
             DevelopmentSettingsEditorGUI.DrawSettings();
 
             if (_exposedMethodsCache == null)

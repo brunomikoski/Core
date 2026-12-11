@@ -5,8 +5,15 @@ using BrunoMikoski.Core.System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.Attributes
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class CustomPropertyDrawerUtility
     {
         private struct PropertyDrawerData
@@ -99,7 +106,7 @@ namespace BrunoMikoski.Core.Attributes
                     BindingFlags.NonPublic | BindingFlags.Instance);
             }
 
-            if (ATTRIBUTE_FIELD_INFO != null) 
+            if (ATTRIBUTE_FIELD_INFO != null)
                 ATTRIBUTE_FIELD_INFO.SetValue(result, propertyAttribute);
 
             return result;
