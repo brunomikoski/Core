@@ -5,8 +5,15 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools.Utils
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class UnityMainToolbarUtility
     {
         public enum TargetContainer
@@ -27,14 +34,14 @@ namespace BrunoMikoski.Core.DevelopmentTools.Utils
         private static VisualElement LEFT_ZONE_ROOT;
         private static VisualElement RIGHT_ZONE_ROOT;
 
-        
+
         private static Type ToolbarType = typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.Toolbar");
 
 
         private static Func<object> toolbarGetter;
         private static Func<object, VisualElement> rootGetter;
         private static bool initialized;
-        
+
         private static VisualElement leftZoneRootVisualElement;
         private static VisualElement rightZoneRootVisualElement;
         private static VisualElement rootVisualElement;
@@ -74,7 +81,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Utils
             Action callback)
         {
             Initialize();
-            
+
             EditorToolbarButton button = new EditorToolbarButton()
             {
                 name = name,
@@ -117,19 +124,19 @@ namespace BrunoMikoski.Core.DevelopmentTools.Utils
         {
             if (initialized)
                 return;
-            
+
             Object[] toolbars = Resources.FindObjectsOfTypeAll(ToolbarType);
 
             if (toolbars.Length == 0)
                 return;
-            
+
             Object toolbar = toolbars[0];
-            
+
             FieldInfo rootField = toolbar.GetType().GetField("m_Root", BindingFlags.NonPublic | BindingFlags.Instance);
             rootVisualElement = rootField.GetValue(toolbar) as VisualElement;
             leftZoneRootVisualElement = rootVisualElement.Q<VisualElement>("ToolbarZoneLeftAlign");
             rightZoneRootVisualElement = rootVisualElement.Q<VisualElement>("ToolbarZoneRightAlign");
-            
+
             initialized = true;
         }
 

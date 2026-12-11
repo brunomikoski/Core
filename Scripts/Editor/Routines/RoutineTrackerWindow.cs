@@ -22,8 +22,15 @@ using TreeViewStateBase = UnityEditor.IMGUI.Controls.TreeViewState;
 #pragma warning disable CS0618
 #endif
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools.Routines
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class CoroutineTrackerViewItem : TreeViewItemBase
     {
         static Regex removeHref = new Regex("<a href.+>(.+)</a>", RegexOptions.Compiled);
@@ -31,7 +38,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
         public string TaskType { get; set; }
         public string Elapsed { get; set; }
         public string Status { get; set; }
-        
+
         public string OwnerName { get; set; }
 
         string position;
@@ -82,7 +89,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
                 new MultiColumnHeaderState.Column() { headerContent = new GUIContent("Elapsed"), width = 10},
                 new MultiColumnHeaderState.Column() { headerContent = new GUIContent("Status"), width = 10},
                 new MultiColumnHeaderState.Column() { headerContent = new GUIContent("Position")},
-                
+
             })))
         {
         }
@@ -175,7 +182,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
                     else
                         status = "Running";
                 }
-                
+
                 string lastKnowPath = "";
                 if (routineData.Routine.MonoBehaviour != null)
                 {
@@ -187,7 +194,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
                     elapsed = (routineData.Routine.FinishedTime - routineData.Created).TotalSeconds.ToString("00.00");
                 else if (routineData.Routine.IsStopped)
                     elapsed = (routineData.Routine.StoppedTime - routineData.Created).TotalSeconds.ToString("00.00");
-                
+
                 children.Add(new CoroutineTrackerViewItem(i)
                 {
                     OwnerName = lastKnowPath,
@@ -242,13 +249,16 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
             }
         }
     }
-    
+
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class RoutineTrackerWindow : EditorWindow
     {
         private static int INTERVAL;
 
         public static RoutineTrackerWindow Window;
-        
+
         public DateTime LastUpdate;
 
         [MenuItem("Window/Analysis/CoroutineRunner Tracker")]
@@ -349,7 +359,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
                 if (Application.isPlaying)
                     LastUpdate = DateTime.UtcNow;
                 treeView.ReloadAndSort();
-                Repaint(); 
+                Repaint();
             }
         }
 

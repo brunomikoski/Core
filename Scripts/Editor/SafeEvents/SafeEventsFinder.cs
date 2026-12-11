@@ -6,8 +6,15 @@ using BrunoMikoski.ScriptableObjectCollections;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.SafeEvents
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class SafeEventsFinder
     {
         private static Type eventsType;

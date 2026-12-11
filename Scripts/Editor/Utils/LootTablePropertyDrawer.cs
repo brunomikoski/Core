@@ -8,8 +8,15 @@ using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.Utils
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [CustomPropertyDrawer(typeof(LootTable<>), true)]
     public class LootTablePropertyDrawer : PropertyDrawer
     {

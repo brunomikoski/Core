@@ -7,6 +7,10 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools.Tests
 {
     internal sealed class MonoBehaviourServicePruneTarget : ScriptableObject
@@ -23,6 +27,9 @@ namespace BrunoMikoski.Core.DevelopmentTools.Tests
     /// index and deltaTime, so every assertion is frame-exact and independent of
     /// editor timing.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class MonoBehaviourServiceTests
     {
         private const float DT = 0.02f;

@@ -3,8 +3,15 @@ using UnityEditor;
 using UnityEditor.Compilation;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools.StateMachines
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class CreateStateMachineWizard : EditorWindow
     {
         private static CreateStateMachineWizard windowInstance;
@@ -26,10 +33,10 @@ namespace BrunoMikoski.Core.DevelopmentTools.StateMachines
             string targetPath = "";
             if (Selection.objects.FirstOrDefault() is DefaultAsset folder)
                 targetPath = AssetDatabase.GetAssetPath(folder);
-            
+
             Show(targetPath);
         }
-        
+
         private static CreateStateMachineWizard GetWindowInstance()
         {
             if (windowInstance == null)
@@ -61,7 +68,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.StateMachines
 
             DrawScriptsObjects();
         }
-        
+
         private void DrawScriptsObjects()
         {
             using (new EditorGUILayout.VerticalScope("Box"))
@@ -78,7 +85,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.StateMachines
                         scriptsObjectFolder =
                             AssetDatabase.LoadAssetAtPath<DefaultAsset>(SCRIPTS_FOLDER_PATH);
                     }
-                        
+
                     scriptsObjectFolder = (DefaultAsset)EditorGUILayout.ObjectField(
                         "Folder",
                         scriptsObjectFolder, typeof(DefaultAsset),
@@ -124,7 +131,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.StateMachines
                         scriptableObjectFolder =
                             AssetDatabase.LoadAssetAtPath<DefaultAsset>(SCRIPTABLE_OBJECT_FOLDER_PATH);
                     }
-                        
+
                     scriptableObjectFolder = (DefaultAsset)EditorGUILayout.ObjectField(
                         "Folder",
                         scriptableObjectFolder, typeof(DefaultAsset),
@@ -162,7 +169,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.StateMachines
                         @"Global State Machines are exclusive, you cannot have more than one running at the same time, but gives you the ability to subscribe to state events directly from the GlobalStateID objects itself",
                         MessageType.Info);
                 }
-                
+
                 EditorGUILayout.Space();
                 stateMachineName = EditorGUILayout.TextField("State Machine Name", stateMachineName);
                 EditorGUILayout.Space();
