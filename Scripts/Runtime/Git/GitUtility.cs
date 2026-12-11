@@ -11,8 +11,15 @@ using UnityEditor;
 using Debug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools.Git
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class GitUtility
     {
         private const string GIT_EXECUTABLE_KEY = "GitUtility/Executable";
@@ -51,7 +58,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Git
                 SetGitExecutable(value);
             }
         }
-        
+
         public static string CurrentGitCommit
         {
             get
@@ -489,7 +496,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Git
 
             return GetCommit("-n 1", relativeFilePath, follow)?.FirstOrDefault();
         }
-        
+
 #if UNITY_EDITOR
         public static GitCommitInfo GetFirstCommit(Object asset)
         {

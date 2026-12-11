@@ -5,8 +5,15 @@ using System.Reflection;
 using BrunoMikoski.Core.DevelopmentTools;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.SafeEvents
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public abstract class SafeEventBase
     {
         private static readonly Dictionary<object, List<SafeEventBase>> eventContextToEvents = new();
@@ -404,7 +411,7 @@ namespace BrunoMikoski.Core.SafeEvents
 
             return false;
         }
-        
+
         public void Invoke(T t)
         {
             LinkedListNode<Action<T>> linkedListNode = listeners.First;

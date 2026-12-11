@@ -3,8 +3,15 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Threading;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class ReflectionExtensions
     {
 #nullable enable

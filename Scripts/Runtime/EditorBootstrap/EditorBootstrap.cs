@@ -1,7 +1,14 @@
 using System;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class EditorBootstrap
     {
         private const string EDITOR_BOOT_SKIP_KEY = "EDITOR_SCENE_SKIP";
@@ -25,7 +32,7 @@ namespace BrunoMikoski.Core.DevelopmentTools
         {
 #if UNITY_EDITOR
             UnityEditor.SessionState.SetBool(EDITOR_BOOT_SKIP_KEY, false);
-#endif           
+#endif
         }
     }
 }

@@ -3,9 +3,16 @@ using System.Collections;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools.Routines
 {
-    public sealed class CoroutineRunner 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
+    public sealed class CoroutineRunner
     {
         private static bool initialized;
         private static bool isQuitting;
@@ -13,13 +20,13 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
 
         private static CoroutineRunnerMonoBehaviour ROUTINE_RUNNER;
 
-        
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
         private static void HookQuitting()
         {
             Application.quitting += () => { isQuitting = true; };
         }
-        
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void SupportDomainReload()
         {
@@ -68,7 +75,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
 
             StartRoutine_Internal(routine);
         }
-        
+
         public static void StartIfNotRunning(ref Routine routine, IEnumerator enumerator, MonoBehaviour ownerBehaviour = null)
         {
             if (isQuitting || tearDownInProgress)
@@ -78,7 +85,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
 
             if (routine != null && routine.IsRunning)
                 return;
-            
+
             routine = StartCoroutine(enumerator, ownerBehaviour);
         }
 
@@ -125,7 +132,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
                 return null;
 
             Initialize();
-            
+
             MonoBehaviour behaviour = ROUTINE_RUNNER;
             if (ownerBehaviour != null)
                 behaviour = ownerBehaviour;
@@ -226,7 +233,7 @@ namespace BrunoMikoski.Core.DevelopmentTools.Routines
         {
             if (ROUTINE_RUNNER == null)
                 return;
-            
+
             ROUTINE_RUNNER.StopAllCoroutines();
         }
 

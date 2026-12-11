@@ -4,8 +4,15 @@ using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.Assertions;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class GameObjectExtensions
     {
         private static int INITIAL_SIZE = 100;
@@ -373,7 +380,7 @@ namespace BrunoMikoski.Core.DevelopmentTools
         {
             return !gameObject.scene.IsValid();
         }
-        
+
         public static bool IsObjectOrPartOfObject(this GameObject sourceGameObject, GameObject targetGameObject)
         {
             return sourceGameObject == targetGameObject || targetGameObject.transform.IsChildOf(sourceGameObject.transform);

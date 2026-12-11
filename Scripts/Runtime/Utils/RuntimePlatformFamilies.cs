@@ -1,7 +1,14 @@
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.Core.DevelopmentTools
 {
     // Platform families used for matchmaking pools and platform-network features. GDK on Windows
     // belongs to the Xbox family because those users live on Xbox Live.
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class RuntimePlatformFamilies
     {
         public const RuntimePlatformFlag Pc = RuntimePlatformFlag.Windows | RuntimePlatformFlag.OSX | RuntimePlatformFlag.Linux
