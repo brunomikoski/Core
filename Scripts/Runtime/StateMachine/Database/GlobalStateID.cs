@@ -33,17 +33,15 @@ namespace BrunoMikoski.Core.DevelopmentTools.StateMachines
 
 
 
-        [NonSerialized]
-        private bool hasCachedStateMachine;
         private StateMachineBase cachedStateMachine;
         private StateMachineBase StateMachine
         {
             get
             {
-                if (!hasCachedStateMachine || !StateMachineRegistry.IsRegistered(cachedStateMachine))
-                {
-                    hasCachedStateMachine = StateMachineRegistry.TryGetStateMachineByStateType(this.GetType(), out cachedStateMachine);
-                }
+                // Without a domain reload, a destroyed machine from the last play session can equal the live one
+                if (cachedStateMachine == null || !StateMachineRegistry.IsRegistered(cachedStateMachine))
+                    StateMachineRegistry.TryGetStateMachineByStateType(this.GetType(), out cachedStateMachine);
+
                 return cachedStateMachine;
             }
         }
